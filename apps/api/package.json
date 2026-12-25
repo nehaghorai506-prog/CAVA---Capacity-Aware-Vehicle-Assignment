@@ -1,0 +1,43 @@
+{
+  "name": "@cava/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsup src/server.ts --format esm --target node20 --clean --noExternal @cava/shared",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test",
+    "test": "vitest run",
+    "migrate": "tsx src/db/migrate-cli.ts",
+    "seed:demo": "tsx ../../scripts/seed-demo.ts",
+    "graph:build": "tsx ../../scripts/build-graph.ts",
+    "dev:issuer": "tsx dev/dev-issuer.ts",
+    "dev:hosted": "node dev/hosted.mjs",
+    "demo": "tsx dev/demo-cli.ts"
+  },
+  "dependencies": {
+    "@cava/shared": "workspace:*",
+    "dotenv": "^16.4.5",
+    "fastify": "^5.1.0",
+    "@fastify/cors": "^10.0.1",
+    "ioredis": "^5.4.1",
+    "jose": "^5.9.6",
+    "pg": "^8.13.1",
+    "pino": "^9.5.0",
+    "ws": "^8.18.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "@types/pg": "^8.11.10",
+    "@types/ws": "^8.5.13",
+    "eslint": "^9.14.0",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.13.0",
+    "vitest": "^2.1.4"
+  }
+}

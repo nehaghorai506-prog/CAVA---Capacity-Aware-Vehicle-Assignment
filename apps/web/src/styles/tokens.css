@@ -1,0 +1,16 @@
+/* Generated from docs/design-tokens.json. Neutral values only. */
+:root {
+  --cava-black: #000000;
+  --cava-ink: #08090a;
+  --cava-charcoal: #141719;
+  --cava-ash: #1e2325;
+  --cava-graphite: #2c3335;
+  --cava-smoke: #9ea7a6;
+  --cava-fog: #d5dad9;
+  --cava-white: #ffffff;
+  --cava-map-canvas: #050607;
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-reveal: 480ms;
+  --motion-reveal-stagger: 60ms;
+}

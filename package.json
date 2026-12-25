@@ -1,0 +1,38 @@
+{
+  "name": "cava",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.28.1",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test",
+    "build": "pnpm -r build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "migrate": "pnpm --filter @cava/api migrate",
+    "seed:demo": "pnpm --filter @cava/api seed:demo",
+    "scan:hue": "node scripts/hue-scan.mjs",
+    "scan:secrets": "node scripts/secrets-scan.mjs",
+    "graph:build": "pnpm --filter @cava/api graph:build",
+    "e2e:prepare": "pnpm --filter @cava/api exec tsx ../../e2e/prepare.ts",
+    "e2e": "playwright test -c e2e/playwright.config.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "prettier": "^3.3.3",
+    "serve": "^14.2.8",
+    "typescript": "^5.6.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+# Render blueprint: API + Key Value only. Frontend is on Vercel. Secrets are set in the Render dashboard.
+services:
+  - type: web
+    name: cava-api
+    runtime: node
+    plan: free
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter @cava/api build
+    startCommand: pnpm --filter @cava/api start
+    healthCheckPath: /health/live
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GRAPH_PATH
+        value: data/graphs/osm-kolkata-v1.json
+      - key: DATABASE_URL
+        sync: false
+      - key: AUTH0_DOMAIN
+        sync: false
+      - key: AUTH0_AUDIENCE
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: cava-kv
+          property: connectionString
+keyvalue:
+  - name: cava-kv
+    plan: free
+    ipAllowList: []
+    maxmemoryPolicy: allkeys-lru

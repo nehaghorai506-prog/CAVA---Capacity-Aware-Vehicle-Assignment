@@ -1,0 +1,67 @@
+{
+  "$description": "CAVA Night Depot: Smoke & Chalk design tokens in DTCG format. Strict monochrome: pure black, smoked charcoal, maximum white and neutral greys only. Source: docs/design.md.",
+  "color": {
+    "black": { "$type": "color", "$value": "#000000" },
+    "ink": { "$type": "color", "$value": "#08090A" },
+    "charcoal": { "$type": "color", "$value": "#141719" },
+    "ash": { "$type": "color", "$value": "#1E2325" },
+    "graphite": { "$type": "color", "$value": "#2C3335" },
+    "smoke": { "$type": "color", "$value": "#9EA7A6" },
+    "fog": { "$type": "color", "$value": "#D5DAD9" },
+    "white": { "$type": "color", "$value": "#FFFFFF" },
+    "mapCanvas": { "$type": "color", "$value": "#050607" }
+  },
+  "map": {
+    "gridRoad": { "$type": "color", "$value": "#2C3335" },
+    "exploredEdge": { "$type": "color", "$value": "#D5DAD9" },
+    "routeUnderStroke": { "$type": "color", "$value": "#000000" },
+    "route": { "$type": "color", "$value": "#FFFFFF" },
+    "settledNode": { "$type": "color", "$value": "#D5DAD9" },
+    "frontierRing": { "$type": "color", "$value": "#FFFFFF" }
+  },
+  "font": {
+    "display": { "$type": "fontFamily", "$value": ["Barlow Condensed", "sans-serif"] },
+    "body": { "$type": "fontFamily", "$value": ["IBM Plex Sans", "sans-serif"] },
+    "mono": { "$type": "fontFamily", "$value": ["IBM Plex Mono", "monospace"] },
+    "size": {
+      "displayLg": { "$type": "dimension", "$value": { "value": 48, "unit": "px" } },
+      "displayMd": { "$type": "dimension", "$value": { "value": 36, "unit": "px" } },
+      "displaySm": { "$type": "dimension", "$value": { "value": 24, "unit": "px" } },
+      "body": { "$type": "dimension", "$value": { "value": 16, "unit": "px" } },
+      "ui": { "$type": "dimension", "$value": { "value": 14, "unit": "px" } },
+      "caption": { "$type": "dimension", "$value": { "value": 12, "unit": "px" } }
+    }
+  },
+  "space": {
+    "1": { "$type": "dimension", "$value": { "value": 4, "unit": "px" } },
+    "2": { "$type": "dimension", "$value": { "value": 8, "unit": "px" } },
+    "3": { "$type": "dimension", "$value": { "value": 12, "unit": "px" } },
+    "4": { "$type": "dimension", "$value": { "value": 16, "unit": "px" } },
+    "6": { "$type": "dimension", "$value": { "value": 24, "unit": "px" } },
+    "8": { "$type": "dimension", "$value": { "value": 32, "unit": "px" } },
+    "12": { "$type": "dimension", "$value": { "value": 48, "unit": "px" } },
+    "16": { "$type": "dimension", "$value": { "value": 64, "unit": "px" } }
+  },
+  "radius": {
+    "control": { "$type": "dimension", "$value": { "value": 6, "unit": "px" } },
+    "panel": { "$type": "dimension", "$value": { "value": 10, "unit": "px" } },
+    "rail": { "$type": "dimension", "$value": { "value": 3, "unit": "px" } }
+  },
+  "motion": {
+    "fast": { "$type": "duration", "$value": { "value": 120, "unit": "ms" } },
+    "base": { "$type": "duration", "$value": { "value": 200, "unit": "ms" } },
+    "reveal": { "$type": "duration", "$value": { "value": 480, "unit": "ms" } },
+    "revealStagger": { "$type": "duration", "$value": { "value": 60, "unit": "ms" } },
+    "revealDistance": { "$type": "dimension", "$value": { "value": 10, "unit": "px" } },
+    "revealBlur": { "$type": "dimension", "$value": { "value": 6, "unit": "px" } },
+    "reconnectPulse": { "$type": "duration", "$value": { "value": 1600, "unit": "ms" } },
+    "smokeDrift": { "$type": "duration", "$value": { "value": 24000, "unit": "ms" } },
+    "routeSearchMax": { "$type": "duration", "$value": { "value": 4000, "unit": "ms" } },
+    "routeDraw": { "$type": "duration", "$value": { "value": 3000, "unit": "ms" } }
+  },
+  "loadRail": {
+    "nearLimitPercent": { "$type": "number", "$value": 85 },
+    "quarterMarks": { "$type": "number", "$value": [0, 25, 50, 75, 85] },
+    "hardLimitPercent": { "$type": "number", "$value": 100 }
+  }
+}

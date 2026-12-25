@@ -1,0 +1,28 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: cava, POSTGRES_PASSWORD: cava_local_only, POSTGRES_DB: cava }
+        ports: ["54329:5432"]
+        options: >-
+          --health-cmd "pg_isready -U cava" --health-interval 3s --health-retries 20
+      valkey:
+        image: valkey/valkey:8-alpine
+        ports: ["63799:6379"]
+    env:
+      TEST_DATABASE_URL: postgresql://cava:cava_local_only@localhost:54329/cava
+      TEST_REDIS_URL: redis://localhost:63799
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm --filter @cava/web build

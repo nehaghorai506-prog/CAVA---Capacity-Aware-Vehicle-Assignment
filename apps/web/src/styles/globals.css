@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Strict monochrome: the default Tailwind palette is removed so no hue can be used by accident. */
+@theme {
+  --color-*: initial;
+  --color-black: #000000;
+  --color-ink: #08090a;
+  --color-charcoal: #141719;
+  --color-ash: #1e2325;
+  --color-graphite: #2c3335;
+  --color-smoke: #9ea7a6;
+  --color-fog: #d5dad9;
+  --color-white: #ffffff;
+  --color-canvas: #050607;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* shadcn / mapcn semantic names, all mapped to the monochrome set */
+  --color-background: #08090a;
+  --color-foreground: #ffffff;
+  --color-card: #141719;
+  --color-card-foreground: #ffffff;
+  --color-popover: #141719;
+  --color-popover-foreground: #ffffff;
+  --color-primary: #ffffff;
+  --color-primary-foreground: #000000;
+  --color-secondary: #1e2325;
+  --color-secondary-foreground: #ffffff;
+  --color-muted: #1e2325;
+  --color-muted-foreground: #9ea7a6;
+  --color-accent: #1e2325;
+  --color-accent-foreground: #ffffff;
+  --color-destructive: #ffffff;
+  --color-border: #2c3335;
+  --color-input: #2c3335;
+  --color-ring: #ffffff;
+
+  --font-display: var(--font-barlow), "Barlow Condensed", sans-serif;
+  --font-sans: var(--font-plex-sans), "IBM Plex Sans", sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", monospace;
+
+  --radius-control: 6px;
+  --radius-panel: 10px;
+  --radius-rail: 3px;
+  --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * { border-color: var(--color-graphite); }
+  html { background: var(--color-ink); color: var(--color-white); color-scheme: dark; }
+  body { font-family: var(--font-sans); font-size: 14px; line-height: 20px; min-height: 100dvh; background: var(--color-ink); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, .font-display { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.02em; font-weight: 700; }
+  .num, .font-mono { font-variant-numeric: tabular-nums; }
+  ::selection { background: var(--color-white); color: var(--color-black); }
+  :focus-visible { outline: 2px solid var(--color-white); outline-offset: 2px; box-shadow: 0 0 0 1px var(--color-black) inset; }
+  button, [role="button"], a, select, input { touch-action: manipulation; }
+  .maplibregl-popup-content { background: transparent !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+  .maplibregl-popup-tip { display: none !important; }
+  .maplibregl-ctrl-attrib { background: var(--color-charcoal) !important; color: var(--color-smoke) !important; border: 1px solid var(--color-graphite) !important; border-radius: 6px !important; }
+  .maplibregl-ctrl-attrib a { color: var(--color-smoke) !important; }
+}
+
+/* Street basemap tiles are recoloured to pure greyscale so no hue reaches the screen. Our own layers are already neutral. */
+.map-mono .maplibregl-canvas { filter: grayscale(1) contrast(1.05); }
+
+/* Shell smoke field: static, neutral, never behind body copy. */
+.smoke-field {
+  background:
+    radial-gradient(ellipse at 12% -10%, rgba(255, 255, 255, 0.055), transparent 42%),
+    radial-gradient(ellipse at 88% 112%, rgba(255, 255, 255, 0.035), transparent 46%),
+    var(--color-ink);
+}
+@keyframes fog-drift { from { transform: translate3d(-3%, 0, 0); } to { transform: translate3d(3%, -2%, 0); } }
+.fog-layer {
+  position: absolute; inset: -10%; pointer-events: none;
+  background: radial-gradient(ellipse at 30% 60%, rgba(255, 255, 255, 0.07), transparent 55%), radial-gradient(ellipse at 75% 30%, rgba(255, 255, 255, 0.045), transparent 50%);
+  animation: fog-drift 24s ease-in-out infinite alternate;
+}
+
+/* Patterns carry status without hue. */
+.hazard { background: repeating-linear-gradient(45deg, #ffffff 0 6px, #000000 6px 12px); }
+.hatch-fill { background: repeating-linear-gradient(45deg, #ffffff 0 4px, #000000 4px 6px); }
+.hazard-edge { position: relative; }
+.hazard-edge::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: repeating-linear-gradient(45deg, #ffffff 0 4px, #000000 4px 8px); }
+.dashed-edge { border: 1px dashed var(--color-smoke); border-radius: 6px; }
+
+/* Text reveal: one component, CSS only (docs/design.md section 11). */
+.reveal { transition: opacity 480ms var(--ease-reveal), transform 480ms var(--ease-reveal), filter 480ms var(--ease-reveal); transition-delay: calc(var(--reveal-i, 0) * 60ms); }
+.reveal[data-armed="true"]:not([data-revealed="true"]) { opacity: 0; transform: translateY(10px); filter: blur(6px); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal[data-armed="true"]:not([data-revealed="true"]) { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+  .fog-layer { animation: none; }
+  .pulse-ring { animation: none !important; }
+}
+@keyframes pulse-ring { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.pulse-ring { animation: pulse-ring 1.6s ease-in-out infinite; }
