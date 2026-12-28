@@ -333,11 +333,4 @@ Full contract: [docs/15-api-contract.md](docs/15-api-contract.md). Events: [docs
 - At most 40 orders and 8 vehicles per planning run.
 - The landing page animation runs on a simulated grid; the working app uses real roads.
 
-## 20. Team, credits and licences
 
-**Team Innoventix**: Tiyasa Banerjee, Neha Ghorai, Sambit Das, Soumyajit Mondal.
-
-- Road data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database Licence. The graph files in `data/graphs/osm-*` are derived from it.
-- Basemap tiles © [CARTO](https://carto.com/attributions).
-- Map components from [mapcn](https://www.mapcn.dev) on [MapLibre GL JS](https://maplibre.org).
-- Demo customers, plates and people are fictional. The addresses are real Kolkata localities.
